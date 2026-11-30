@@ -554,14 +554,15 @@ footer ul {
 /*
  * Listagem do blog em telas largas: data e tipo saem do fim do post e vão
  * para a margem esquerda, alinhados ao início do post. Um fio vertical, só
- * da altura desses dados, os separa do texto. A coluna ganha --pos-meta à
- * esquerda em todas as páginas, para o cabeçalho não mudar de lugar.
+ * da altura desses dados, os separa do texto. Só nas páginas da listagem
+ * (as que têm .h-feed), a coluna ganha --pos-meta à esquerda; as demais
+ * ficam centralizadas.
  */
 @media (min-width: 70em) {
   :root {
     --pos-meta: 8.5em;
   }
-  body {
+  body:has(.h-feed) {
     width: min(100%, calc(35.4em + 2 * var(--pos-lateral) + var(--pos-meta)));
     padding-left: calc(var(--pos-lateral) + var(--pos-meta));
   }
