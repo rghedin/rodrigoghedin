@@ -27,18 +27,14 @@
     <a href="{{ '/newsletter' | relative_url }}"{% if url_atual == '/newsletter' %} aria-current="page"{% endif %}>Newsletter</a>
 </nav>
 {%- comment -%}
-  Seletor de cores. Fica escondido até o assets/js/paletas.js carregar, porque
-  sem JavaScript não há como trocar. A ordem e os nomes seguem _includes/paleta.js.
+  Seletor de cores: um botão que alterna entre as paletas a cada clique
+  (Aleatória → Branco → Lavanda → Sálvia → Pêssego → Céu → Aleatória).
+  Fica escondido até o assets/js/paletas.js carregar, porque sem JavaScript
+  não há como trocar. A ordem e os nomes seguem _includes/paleta.js.
 {%- endcomment %}
-<details class="paletas" hidden>
-    <summary title="Trocar as cores do site"><span class="amostra" aria-hidden="true"></span><span class="visualmente-oculto">Cores do site</span></summary>
-    <ul>
-        <li><button type="button" data-paleta="" aria-pressed="false"><span class="amostra" aria-hidden="true"></span>Sortear a cada visita</button></li>
-        <li><button type="button" data-paleta="atual" aria-pressed="false"><span class="amostra" aria-hidden="true"></span>Branco</button></li>
-        <li><button type="button" data-paleta="lavanda" aria-pressed="false"><span class="amostra" aria-hidden="true"></span>Lavanda</button></li>
-        <li><button type="button" data-paleta="salvia" aria-pressed="false"><span class="amostra" aria-hidden="true"></span>Sálvia</button></li>
-        <li><button type="button" data-paleta="pessego" aria-pressed="false"><span class="amostra" aria-hidden="true"></span>Pêssego</button></li>
-        <li><button type="button" data-paleta="ceu" aria-pressed="false"><span class="amostra" aria-hidden="true"></span>Céu</button></li>
-    </ul>
-</details>
+<button type="button" class="paletas" data-escolha="" title="Trocar as cores do site" hidden>
+    <span class="amostra" aria-hidden="true"></span>
+    <span><span class="visualmente-oculto">Cores do site: </span><span class="paletas-nome">Aleatória</span></span>
+</button>
+<p class="visualmente-oculto" aria-live="polite" id="paletas-aviso"></p>
 </header>

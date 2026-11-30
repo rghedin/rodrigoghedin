@@ -1,18 +1,30 @@
-// Seletor de cores do cabeçalho (_includes/header.html).
-// A paleta da página é aplicada antes, pelo script embutido no <head>
-// (_includes/paleta.js). Este arquivo só cuida da escolha da pessoa:
-// - Escolher uma paleta a fixa em todas as visitas (localStorage "paleta-fixa").
-// - "Sortear a cada visita" apaga a escolha e já sorteia outra paleta.
+// Seletor de cores do cabeçalho (_includes/header.html): um botão que, a cada
+// clique, passa para a próxima opção do rodízio:
+//   Aleatória → Branco → Lavanda → Sálvia → Pêssego → Céu → Aleatória…
+// - "Aleatória" é o padrão: sem escolha gravada, o script embutido no <head>
+//   (_includes/paleta.js) sorteia uma paleta a cada visita. Ao voltar para
+//   ela, a escolha é apagada e uma nova paleta é sorteada na hora.
+// - As demais ficam gravadas em todas as visitas (localStorage "paleta-fixa").
+// - O nome no botão muda a cada clique, e uma região aria-live anuncia a
+//   troca para leitores de tela.
 // Arquivo externo (e não embutido) para não mexer no hash da CSP.
 (function () {
-  var seletor = document.querySelector(".paletas");
-  if (!seletor) return;
+  var botao = document.querySelector(".paletas");
+  if (!botao) return;
   var raiz = document.documentElement;
-  var botoes = seletor.querySelectorAll("button[data-paleta]");
-  var nomes = [];
-  for (var i = 0; i < botoes.length; i++) {
-    if (botoes[i].getAttribute("data-paleta")) nomes.push(botoes[i].getAttribute("data-paleta"));
-  }
+  var nome = botao.querySelector(".paletas-nome");
+  var aviso = document.getElementById("paletas-aviso");
+
+  // A ordem do rodízio. "" é a aleatória.
+  var opcoes = ["", "atual", "lavanda", "salvia", "pessego", "ceu"];
+  var nomes = {
+    "": "Aleatória",
+    atual: "Branco",
+    lavanda: "Lavanda",
+    salvia: "Sálvia",
+    pessego: "Pêssego",
+    ceu: "Céu"
+  };
 
   function ler(chave, armazem) {
     try { return window[armazem].getItem(chave); } catch (e) { return null; }
@@ -24,45 +36,38 @@
     } catch (e) {}
   }
 
-  function marcar() {
-    var fixa = ler("paleta-fixa", "localStorage") || "";
-    for (var i = 0; i < botoes.length; i++) {
-      botoes[i].setAttribute("aria-pressed", botoes[i].getAttribute("data-paleta") === fixa ? "true" : "false");
-    }
+  var escolha = ler("paleta-fixa", "localStorage") || "";
+  if (opcoes.indexOf(escolha) === -1) escolha = "";
+  var giro = 0;
+
+  function mostrar() {
+    botao.setAttribute("data-escolha", escolha);
+    nome.textContent = nomes[escolha];
   }
 
-  function aplicar(nome) {
-    raiz.setAttribute("data-paleta", nome);
-    gravar("paleta", nome, "sessionStorage");
-  }
-
-  seletor.addEventListener("click", function (ev) {
-    var botao = ev.target.closest("button[data-paleta]");
-    if (!botao) return;
-    var nome = botao.getAttribute("data-paleta");
-    if (nome) {
-      gravar("paleta-fixa", nome, "localStorage");
-      aplicar(nome);
+  botao.addEventListener("click", function () {
+    escolha = opcoes[(opcoes.indexOf(escolha) + 1) % opcoes.length];
+    var paleta = escolha;
+    if (escolha) {
+      gravar("paleta-fixa", escolha, "localStorage");
     } else {
       gravar("paleta-fixa", "", "localStorage");
       var atual = raiz.getAttribute("data-paleta");
-      var outras = nomes.filter(function (n) { return n !== atual; });
-      aplicar(outras[Math.floor(Math.random() * outras.length)]);
+      var outras = opcoes.filter(function (n) { return n && n !== atual; });
+      paleta = outras[Math.floor(Math.random() * outras.length)];
     }
-    marcar();
+    raiz.setAttribute("data-paleta", paleta);
+    gravar("paleta", paleta, "sessionStorage");
+    giro += 180;
+    botao.style.setProperty("--giro", giro + "deg");
+    mostrar();
+    if (aviso) {
+      aviso.textContent = escolha
+        ? "Cores: " + nomes[escolha] + "."
+        : "Cores aleatórias. Agora: " + nomes[paleta] + ".";
+    }
   });
 
-  // Fecha com Esc ou ao clicar fora
-  document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape" && seletor.open) {
-      seletor.open = false;
-      seletor.querySelector("summary").focus();
-    }
-  });
-  document.addEventListener("click", function (ev) {
-    if (seletor.open && !seletor.contains(ev.target)) seletor.open = false;
-  });
-
-  marcar();
-  seletor.hidden = false;
+  mostrar();
+  botao.hidden = false;
 })();

@@ -378,99 +378,70 @@ header .title a {
 }
 
 /*
- * Seletor de cores, na ponta direita do cabeçalho. É um <details>: o
- * <summary> mostra a paleta atual numa bolinha (fundo e cor de link) e abre
- * a lista. Sem JavaScript, fica escondido (atributo hidden).
+ * Seletor de cores, na ponta direita do cabeçalho: um botão que alterna
+ * entre as paletas a cada clique (ver assets/js/paletas.js). A bolinha
+ * mostra o fundo e a cor de link da escolha; a aleatória, todas as cores.
+ * Sem JavaScript, fica escondido (atributo hidden).
  */
 .paletas {
   margin-left: auto;
-  position: relative;
-  font-size: var(--fs-0);
-}
-.paletas summary {
-  list-style: none;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  cursor: pointer;
-}
-.paletas summary::-webkit-details-marker {
-  display: none;
-}
-.paletas .amostra {
-  display: inline-block;
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--a, var(--cor-fundo)) 50%, var(--b, var(--cor-link)) 50%);
-  box-shadow: 0 0 0 1px var(--cor-bordas-campo);
-  transition: transform 0.3s ease;
-}
-.paletas summary:hover .amostra,
-.paletas[open] summary .amostra {
-  transform: rotate(180deg);
-}
-.paletas ul {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 0.4rem);
-  z-index: 10;
-  list-style: none;
-  margin: 0;
-  padding: 0.4rem;
-  min-width: max-content;
-  background: var(--cor-fundo);
-  border: 1px solid var(--cor-bordas-campo);
-  border-radius: var(--pos-curvada);
-  box-shadow: var(--sombra);
-}
-.paletas button {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  width: 100%;
+  gap: 0.5em;
   min-height: 44px;
-  padding: 0 0.8rem 0 0.6rem;
+  min-width: 44px;
+  padding: 0 0.25em;
   font: inherit;
-  color: var(--cor-fonte);
+  font-size: var(--fs-0);
+  line-height: 1;
+  color: var(--cor-link-alt);
   background: none;
   border: 0;
   border-radius: var(--pos-curvada);
   cursor: pointer;
-  text-align: left;
 }
-.paletas button:hover {
-  background: var(--cor-fundo-alt);
+.paletas[hidden] {
+  display: none;
 }
-.paletas button[aria-pressed="true"] {
-  font-weight: bold;
+.paletas:hover {
+  color: var(--cor-link-alt-est);
 }
-.paletas button[aria-pressed="true"]::after {
-  content: "\2713";
-  margin-left: auto;
-  padding-left: 1rem;
-  color: var(--cor-link);
+.paletas:hover .paletas-nome {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.paletas .amostra {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
+  box-shadow: 0 0 0 1px var(--cor-bordas-campo);
+  transform: rotate(var(--giro, 0deg));
+  transition: transform 0.4s ease;
 }
 /* Amostras: fundo e link de cada paleta (cores fixas, não as da página) */
-.paletas [data-paleta="atual"] { --a: #fff; --b: #1c3fa9; }
-.paletas [data-paleta="lavanda"] { --a: #f6f2fc; --b: #4d3484; }
-.paletas [data-paleta="salvia"] { --a: #f1f6ed; --b: #224c37; }
-.paletas [data-paleta="pessego"] { --a: #fff2e9; --b: #762f17; }
-.paletas [data-paleta="ceu"] { --a: #eef5fb; --b: #174770; }
-.paletas [data-paleta=""] .amostra {
+.paletas[data-escolha="atual"] { --a: #fff; --b: #1c3fa9; }
+.paletas[data-escolha="lavanda"] { --a: #f6f2fc; --b: #4d3484; }
+.paletas[data-escolha="salvia"] { --a: #f1f6ed; --b: #224c37; }
+.paletas[data-escolha="pessego"] { --a: #fff2e9; --b: #762f17; }
+.paletas[data-escolha="ceu"] { --a: #eef5fb; --b: #174770; }
+.paletas[data-escolha=""] .amostra {
   background: conic-gradient(#1c3fa9 0 20%, #4d3484 0 40%, #224c37 0 60%, #762f17 0 80%, #174770 0);
 }
 @media (prefers-color-scheme: dark) {
-  .paletas [data-paleta="atual"] { --a: #121212; --b: hsl(225, 43%, 76%); }
-  .paletas [data-paleta="lavanda"] { --a: #18151f; --b: #c7b6f2; }
-  .paletas [data-paleta="salvia"] { --a: #141a16; --b: #a9d6b8; }
-  .paletas [data-paleta="pessego"] { --a: #1c1512; --b: #f5b79c; }
-  .paletas [data-paleta="ceu"] { --a: #11171d; --b: #a3cdf0; }
-  .paletas [data-paleta=""] .amostra {
+  .paletas[data-escolha="atual"] { --a: #121212; --b: hsl(225, 43%, 76%); }
+  .paletas[data-escolha="lavanda"] { --a: #18151f; --b: #c7b6f2; }
+  .paletas[data-escolha="salvia"] { --a: #141a16; --b: #a9d6b8; }
+  .paletas[data-escolha="pessego"] { --a: #1c1512; --b: #f5b79c; }
+  .paletas[data-escolha="ceu"] { --a: #11171d; --b: #a3cdf0; }
+  .paletas[data-escolha=""] .amostra {
     background: conic-gradient(hsl(225, 43%, 76%) 0 20%, #c7b6f2 0 40%, #a9d6b8 0 60%, #f5b79c 0 80%, #a3cdf0 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paletas .amostra {
+    transition: none;
   }
 }
 
