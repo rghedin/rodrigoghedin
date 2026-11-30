@@ -567,10 +567,10 @@ footer ul {
   }
 
   /*
-   * Cabeçalho, filtros e rodapé iguais em todas as páginas: o primeiro item
-   * de cada um (nome do site, "Blog", "Contato") ocupa a coluna da margem,
-   * alinhado à direita como os metadados dos posts; os demais começam na
-   * coluna do texto. --pos-meta-vao é a distância entre o texto dos
+   * Cabeçalho e filtros iguais em todas as páginas: o primeiro item de cada
+   * um (nome do site, "Blog") ocupa a coluna da margem, alinhado à direita
+   * como os metadados dos posts; os demais começam na coluna do texto. O
+   * rodapé ocupa a largura das duas colunas, com os itens como antes. --pos-meta-vao é a distância entre o texto dos
    * metadados e a coluna do texto (1.1rem + 1rem de recuo + o fio).
    */
   :root {
@@ -585,8 +585,7 @@ footer ul {
     column-gap: 0;
   }
   header .title,
-  .filtros-blog > li:first-child,
-  footer > ul:first-child > li:first-child {
+  .filtros-blog > li:first-child {
     flex: none;
     display: flex;
     justify-content: flex-end;
@@ -602,22 +601,7 @@ footer ul {
   .filtros-blog > li:first-child {
     margin-right: calc(-1 * var(--pos-menu));
   }
-  footer > ul:first-child > li:first-child {
-    margin-right: -1rem;
-  }
-  /* O fio do rodapé fica só sobre a coluna do texto */
-  footer {
-    position: relative;
-    border-top: 0;
-  }
-  footer::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: var(--pos-meta);
-    right: 0;
-    border-top: 1px solid var(--cor-bordas);
-  }
+
   .h-feed .h-entry {
     position: relative;
   }
