@@ -46,22 +46,20 @@
   --cor-bordas: hsl(0, 0%, 96%);
   --cor-bordas-campo: hsl(0, 0%, 55%);
 
-  --cor-link: hsl(225, 72%, 41%);
+  --cor-link: #1c3fa9;
   --cor-link-vis: hsl(276, 100%, 25%);
-  --cor-link-est: hsl(225, 79%, 46%);
+  --cor-link-est: #17348b;
 
   --cor-link-alt: hsl(0, 0%, 30%);
-  --cor-link-alt-est: hsl(0, 0%, 50%);
+  --cor-link-alt-est: #575757;
 
   --sombra: 0.25rem 0.25rem 1rem hsl(0, 0%, 85%);
 
   /*
-   * Fundo fora da coluna: um tom mais escuro que o da coluna, com uma
-   * textura de papel quase imperceptível (ruído SVG). A coluna fica com
-   * --cor-fundo, mais clara e lisa.
+   * Fundo fora da coluna: um tom mais escuro que o da coluna, liso.
+   * A coluna fica com --cor-fundo, mais clara.
    */
   --cor-moldura: color-mix(in srgb, var(--cor-fundo-alt) 30%, var(--cor-fundo));
-  --textura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 -0.035'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   --ff-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
@@ -113,7 +111,7 @@
 
 html {
   color-scheme: light dark;
-  background: var(--textura), var(--cor-moldura);
+  background: var(--cor-moldura);
   height: 100%;
   margin: 0;
   /* Impede o iOS de aumentar o texto sozinho em modo paisagem */
@@ -275,8 +273,9 @@ details[open] summary {
 }
 
 header {
+  position: relative;
   display: flex;
-  gap: var(--pos-margem-baixo);
+  gap: var(--pos-margem-baixo) clamp(1.5rem, 0.5rem + 2.5vw, 2.5rem);
   justify-content: flex-start;
   align-items: center;
   margin: var(--pos-margem-baixo) 0 var(--pos-grande-salto);
@@ -303,6 +302,13 @@ nav {
   column-gap: var(--pos-margem-baixo);
   align-items: center;
 }
+/* Menu principal e filtros do blog: mesmo espaço entre os itens */
+:root {
+  --pos-menu: clamp(1.25rem, 0.5rem + 2vw, 2rem);
+}
+header nav {
+  column-gap: var(--pos-menu);
+}
 header nav a:visited {
   color: var(--cor-link);
 }
@@ -325,15 +331,25 @@ footer a:hover {
 }
 
 /* Seção atual no menu: "pílula" num tom da cor de link, para não se
-   confundir com o nome do site (negrito, cor do texto). O box-shadow
-   amplia o fundo sem deslocar o texto. */
+   confundir com o nome do site (negrito, cor do texto). Fica num
+   pseudo-elemento atrás do texto, mais baixo que a área de toque (44px)
+   e mais largo que a palavra, sem deslocá-la. */
 header nav a[aria-current] {
+  position: relative;
+  text-decoration: none;
+}
+header nav a[aria-current]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.4em;
+  right: -0.4em;
+  top: 50%;
+  height: 1.8em;
+  transform: translateY(-50%);
+  border-radius: 999px;
   background-color: var(--cor-fundo-alt);
   background-color: color-mix(in srgb, var(--cor-link) 13%, var(--cor-fundo));
-  box-shadow: 0 0 0 0.4em var(--cor-fundo-alt);
-  box-shadow: 0 0 0 0.4em color-mix(in srgb, var(--cor-link) 13%, var(--cor-fundo));
-  border-radius: 999px;
-  text-decoration: none;
 }
 
 /* Foco do teclado visível em qualquer paleta */
@@ -343,13 +359,88 @@ header nav a[aria-current] {
   border-radius: 2px;
 }
 
-/* Área de toque maior nos links de navegação, sem mudar o leiaute
-   (padding vertical em elemento inline não altera a altura da linha) */
-header a,
+/* Área de toque de pelo menos 44 × 44px nos links de navegação
+   (WCAG 2.5.5, AAA). Links dentro do texto corrido são exceção. */
+header nav a,
 .filtros-blog a,
 .nav-blogs a,
 footer a {
-  padding-block: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+/* O parágrafo do nome vira flex: sem isso, a linha de texto em volta do
+   link (inline-flex de 44px) fica mais alta que ele, e o nome desce em
+   relação ao menu */
+header .title {
+  display: flex;
+  align-items: center;
+}
+header .title a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/*
+ * Seletor de cores, na ponta direita do cabeçalho: um botão que alterna
+ * entre as paletas a cada clique (ver assets/js/paletas.js). A bolinha
+ * mostra o fundo e a cor de link da escolha; a aleatória, todas as cores.
+ * Sem JavaScript, fica escondido (atributo hidden).
+ */
+.paletas {
+  margin-left: auto;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.paletas[hidden] {
+  display: none;
+}
+.paletas:hover .amostra {
+  box-shadow: 0 0 0 1px var(--cor-bordas-campo), 0 0 0 4px var(--cor-fundo), 0 0 0 5px var(--cor-bordas-campo);
+}
+.paletas .amostra {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
+  box-shadow: 0 0 0 1px var(--cor-bordas-campo);
+  transform: rotate(var(--giro, 0deg));
+  transition: transform 0.4s ease, box-shadow 0.2s ease;
+}
+/* Amostras: fundo e link de cada paleta (cores fixas, não as da página) */
+.paletas[data-escolha="atual"] { --a: #fff; --b: #1c3fa9; }
+.paletas[data-escolha="lavanda"] { --a: #f6f2fc; --b: #4d3484; }
+.paletas[data-escolha="salvia"] { --a: #f1f6ed; --b: #224c37; }
+.paletas[data-escolha="pessego"] { --a: #fff2e9; --b: #762f17; }
+.paletas[data-escolha="ceu"] { --a: #eef5fb; --b: #174770; }
+.paletas[data-escolha=""] .amostra {
+  background: conic-gradient(#1c3fa9 0 20%, #4d3484 0 40%, #224c37 0 60%, #762f17 0 80%, #174770 0);
+}
+@media (prefers-color-scheme: dark) {
+  .paletas[data-escolha="atual"] { --a: #121212; --b: hsl(225, 43%, 76%); }
+  .paletas[data-escolha="lavanda"] { --a: #18151f; --b: #c7b6f2; }
+  .paletas[data-escolha="salvia"] { --a: #141a16; --b: #a9d6b8; }
+  .paletas[data-escolha="pessego"] { --a: #1c1512; --b: #f5b79c; }
+  .paletas[data-escolha="ceu"] { --a: #11171d; --b: #a3cdf0; }
+  .paletas[data-escolha=""] .amostra {
+    background: conic-gradient(hsl(225, 43%, 76%) 0 20%, #c7b6f2 0 40%, #a9d6b8 0 60%, #f5b79c 0 80%, #a3cdf0 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paletas .amostra {
+    transition: none;
+  }
 }
 
 /* Paginação e navegação entre posts: novos | posição | antigos */
@@ -391,7 +482,7 @@ main {
   list-style: none;
   padding: 0;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: 0 var(--pos-menu);
   justify-content: start;
   align-items: baseline;
   margin-bottom: var(--pos-salto-medio);
@@ -420,6 +511,8 @@ footer {
 
 footer ul {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   column-gap: 1rem;
   list-style: none;
   padding: 0;
@@ -453,6 +546,52 @@ footer ul {
 /* Tipo do post ao lado da data ("• Link", "• Citação"…) */
 .rotulo-tipo {
   color: var(--cor-link-alt);
+}
+.rotulo-tipo::before {
+  content: "\2022\00a0";
+}
+
+/*
+ * Listagem do blog em telas largas: data e tipo saem do fim do post e vão
+ * para a margem esquerda, alinhados ao início do post. Um fio vertical, só
+ * da altura desses dados, os separa do texto. A coluna ganha --pos-meta à
+ * esquerda em todas as páginas, para o cabeçalho não mudar de lugar.
+ */
+@media (min-width: 70em) {
+  :root {
+    --pos-meta: 8.5em;
+  }
+  body {
+    width: min(100%, calc(35.4em + 2 * var(--pos-lateral) + var(--pos-meta)));
+    padding-left: calc(var(--pos-lateral) + var(--pos-meta));
+  }
+  .h-feed .h-entry {
+    position: relative;
+  }
+  .h-feed .h-entry > .dt-published {
+    position: absolute;
+    top: 0.3em;
+    right: calc(100% + 1.1rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35em;
+    padding: 0.1em 1rem 0.1em 0;
+    border-right: 1px solid var(--cor-bordas-campo);
+    /* Um pouco menor que as datas no fim do post (--fs-0): na margem,
+       a fonte mono pesa mais ao lado do título */
+    font-size: calc(var(--fs-1) * 0.78);
+    text-align: right;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  /* A partir do segundo post, desconta o traço que separa os posts */
+  .h-feed .h-entry + .h-entry > .dt-published {
+    top: calc(0.3em + 2px + var(--pos-salto-medio));
+  }
+  .h-feed .rotulo-tipo::before {
+    content: none;
+  }
 }
 
 /* Fim do post: "Responder por e-mail" */
@@ -685,10 +824,21 @@ input[type="submit"]:hover {
     padding-inline: 1rem;
   }
 
+  /* Nome e menu um embaixo do outro, sem espaço extra: os links já têm
+     44px de altura, como as linhas dos filtros do blog */
   header {
     flex-direction: column;
     align-items: start;
+    row-gap: 0;
     width: 100%;
+  }
+
+  /* Seletor de cores na ponta direita, na linha do nome do site */
+  .paletas {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
   }
 
   footer {
@@ -706,7 +856,7 @@ input[type="submit"]:hover {
     --cor-bordas-campo: hsl(0, 0%, 45%);
 
     --cor-link: hsl(225, 43%, 76%);
-    --cor-link-vis: hsl(254, 49%, 68%);
+    --cor-link-vis: #baade3;
     --cor-link-est: hsl(240, 58%, 90%);
 
     --cor-link-alt: hsl(0, 0%, 74%);
@@ -714,9 +864,8 @@ input[type="submit"]:hover {
 
     --cor-fundo-codigo: hsl(0, 0%, 22%);
 
-    /* No escuro, a moldura escurece e o granulado é claro */
+    /* No escuro, a moldura escurece */
     --cor-moldura: color-mix(in srgb, var(--cor-fundo) 82%, black);
-    --textura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 -0.025'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   /* Suavização fina só ajuda texto claro sobre fundo escuro */
@@ -734,7 +883,7 @@ input[type="submit"]:hover {
   }
 }
 
-/* Alto contraste: fundo liso, sem moldura nem granulado */
+/* Alto contraste: fundo liso, sem moldura */
 @media (prefers-contrast: more) {
   html {
     background: var(--cor-fundo);
@@ -756,11 +905,11 @@ input[type="submit"]:hover {
   --cor-fundo-alt: #e8dff7;
   --cor-bordas: #e2d8f2;
   --cor-bordas-campo: #8b7ca6;
-  --cor-link: #5a3d9a;
-  --cor-link-vis: #7d3a7a;
-  --cor-link-est: #6f4fbf;
-  --cor-link-alt: #5f566e;
-  --cor-link-alt-est: #857b96;
+  --cor-link: #4d3484;
+  --cor-link-vis: #642e62;
+  --cor-link-est: #3e2a6a;
+  --cor-link-alt: #554d63;
+  --cor-link-alt-est: #443e4f;
 }
 
 /* Sálvia */
@@ -769,12 +918,12 @@ input[type="submit"]:hover {
   --cor-fundo: #f1f6ed;
   --cor-fundo-alt: #dfead6;
   --cor-bordas: #d6e2cc;
-  --cor-bordas-campo: #7b8f71;
-  --cor-link: #2c6146;
-  --cor-link-vis: #5b5a26;
-  --cor-link-est: #367a58;
-  --cor-link-alt: #55614f;
-  --cor-link-alt-est: #7a8673;
+  --cor-bordas-campo: #76896c;
+  --cor-link: #224c37;
+  --cor-link-vis: #45451d;
+  --cor-link-est: #1b3d2c;
+  --cor-link-alt: #495444;
+  --cor-link-alt-est: #3a4336;
 }
 
 /* Pêssego */
@@ -783,12 +932,12 @@ input[type="submit"]:hover {
   --cor-fundo: #fff2e9;
   --cor-fundo-alt: #fadfcd;
   --cor-bordas: #f2d5c2;
-  --cor-bordas-campo: #aa826e;
-  --cor-link: #a3401f;
-  --cor-link-vis: #8a3358;
-  --cor-link-est: #ab4424;
-  --cor-link-alt: #6b5148;
-  --cor-link-alt-est: #93776c;
+  --cor-bordas-campo: #a57a65;
+  --cor-link: #762f17;
+  --cor-link-vis: #712a48;
+  --cor-link-est: #5e2512;
+  --cor-link-alt: #644b43;
+  --cor-link-alt-est: #503d36;
 }
 
 /* Céu */
@@ -798,26 +947,13 @@ input[type="submit"]:hover {
   --cor-fundo-alt: #d9e8f5;
   --cor-bordas: #cfe0ee;
   --cor-bordas-campo: #6f8ba2;
-  --cor-link: #1d5a8e;
-  --cor-link-vis: #5a4a99;
-  --cor-link-est: #2470ad;
-  --cor-link-alt: #4e5d6b;
-  --cor-link-alt-est: #748595;
+  --cor-link: #174770;
+  --cor-link-vis: #463977;
+  --cor-link-est: #123959;
+  --cor-link-alt: #45525e;
+  --cor-link-alt-est: #37414b;
 }
 
-/* Salmão */
-:root[data-paleta="salmao"] {
-  --cor-fonte: #2b1d1c;
-  --cor-fundo: #fff2ef;
-  --cor-fundo-alt: #fdddd5;
-  --cor-bordas: #f6d2c9;
-  --cor-bordas-campo: #ae8077;
-  --cor-link: #a3333f;
-  --cor-link-vis: #7c3a6e;
-  --cor-link-est: #b23b47;
-  --cor-link-alt: #6e5350;
-  --cor-link-alt-est: #957672;
-}
 
 @media (prefers-color-scheme: dark) {
   /* Lavanda */
@@ -826,7 +962,7 @@ input[type="submit"]:hover {
     --cor-fundo: #18151f;
     --cor-fundo-alt: #26212f;
     --cor-bordas: #302a3b;
-    --cor-bordas-campo: #6c6180;
+    --cor-bordas-campo: #726687;
     --cor-link: #c7b6f2;
     --cor-link-vis: #e3b3dc;
     --cor-link-est: #e2d8fb;
@@ -876,20 +1012,6 @@ input[type="submit"]:hover {
     --cor-link-alt-est: #e1eaf2;
     --cor-fundo-codigo: #26313c;
   }
-  /* Salmão */
-  :root[data-paleta="salmao"] {
-    --cor-fonte: #f5e4e6;
-    --cor-fundo: #1f1418;
-    --cor-fundo-alt: #311f25;
-    --cor-bordas: #3e2930;
-    --cor-bordas-campo: #876369;
-    --cor-link: #f7a3a8;
-    --cor-link-vis: #d9b0e6;
-    --cor-link-est: #fdd2d5;
-    --cor-link-alt: #cbb0b5;
-    --cor-link-alt-est: #f5e4e6;
-    --cor-fundo-codigo: #3e2930;
-  }
 }
 
 /*
@@ -927,6 +1049,7 @@ input[type="submit"]:hover {
   }
 
   header nav,
+  .paletas,
   .filtros-blog,
   .nav-blogs,
   .acoes-post,

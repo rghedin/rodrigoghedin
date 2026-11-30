@@ -27,7 +27,7 @@
 /*
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: accelerometer=(), browsing-topics=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-xniHAq2+HP2aO44HM2o5xS38PFZHr2Dqp+wccKCTOW4=' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://buttondown.com; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-zvNVbgvDrEI0mmq0hMGiTNMVlakpFjUL1iYE8R5Qtmc=' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://buttondown.com; upgrade-insecure-requests
 
 # --- CSS / JS: 1 ano, imutável -----------------------------------------
 # Exige cache-busting nos links (ver layout): ?v={{ site.time | date: '%s' }}
