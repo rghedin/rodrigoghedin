@@ -302,9 +302,12 @@ nav {
   column-gap: var(--pos-margem-baixo);
   align-items: center;
 }
-/* Menu principal mais espaçado que os outros menus */
+/* Menu principal e filtros do blog: mesmo espaço entre os itens */
+:root {
+  --pos-menu: clamp(1.25rem, 0.5rem + 2vw, 2rem);
+}
 header nav {
-  column-gap: clamp(1.25rem, 0.5rem + 2vw, 2rem);
+  column-gap: var(--pos-menu);
 }
 header nav a:visited {
   color: var(--cor-link);
@@ -510,7 +513,7 @@ main {
   list-style: none;
   padding: 0;
   flex-wrap: wrap;
-  gap: 0 1rem;
+  gap: 0 var(--pos-menu);
   justify-content: start;
   align-items: baseline;
   margin-bottom: var(--pos-salto-medio);
