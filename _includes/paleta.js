@@ -11,13 +11,21 @@
 //
 // e troque o hash 'sha256-…' em script-src no _headers pelo novo valor.
 //
-// - Ao recarregar a página (ou na primeira visita da sessão), sorteia uma
+// - Se a pessoa escolheu uma paleta no seletor do cabeçalho (assets/js/paletas.js),
+//   usa sempre essa (localStorage "paleta-fixa"), inclusive com alto contraste:
+//   todas as paletas atendem ao contraste AAA.
+// - Senão, ao recarregar a página (ou na primeira visita da sessão), sorteia uma
 //   paleta diferente da anterior.
 // - Ao navegar entre páginas do site, mantém a mesma paleta.
 // - Quem pede alto contraste no sistema (prefers-contrast: more) sempre vê a
 //   paleta "atual", de fundo branco puro.
 (function () {
-  var paletas = ["atual", "lavanda", "salvia", "pessego", "ceu", "salmao"];
+  var paletas = ["atual", "lavanda", "salvia", "pessego", "ceu"];
+
+  var fixa = null;
+  try {
+    fixa = localStorage.getItem("paleta-fixa");
+  } catch (e) {}
 
   var anterior = null;
   try {
@@ -36,7 +44,9 @@
     window.matchMedia && window.matchMedia("(prefers-contrast: more)").matches;
 
   var escolhida;
-  if (altoContraste) {
+  if (paletas.indexOf(fixa) !== -1) {
+    escolhida = fixa;
+  } else if (altoContraste) {
     escolhida = "atual";
   } else if (!recarregou && paletas.indexOf(anterior) !== -1) {
     escolhida = anterior;
