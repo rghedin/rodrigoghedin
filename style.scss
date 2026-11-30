@@ -385,30 +385,21 @@ header .title a {
  */
 .paletas {
   margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 0.25em;
-  font: inherit;
-  font-size: var(--fs-0);
-  line-height: 1;
-  color: var(--cor-link-alt);
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   background: none;
   border: 0;
-  border-radius: var(--pos-curvada);
+  border-radius: 50%;
   cursor: pointer;
 }
 .paletas[hidden] {
   display: none;
 }
-.paletas:hover {
-  color: var(--cor-link-alt-est);
-}
-.paletas:hover .paletas-nome {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+.paletas:hover .amostra {
+  box-shadow: 0 0 0 1px var(--cor-bordas-campo), 0 0 0 4px var(--cor-fundo), 0 0 0 5px var(--cor-bordas-campo);
 }
 .paletas .amostra {
   flex: none;
@@ -418,7 +409,7 @@ header .title a {
   background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
   box-shadow: 0 0 0 1px var(--cor-bordas-campo);
   transform: rotate(var(--giro, 0deg));
-  transition: transform 0.4s ease;
+  transition: transform 0.4s ease, box-shadow 0.2s ease;
 }
 /* Amostras: fundo e link de cada paleta (cores fixas, não as da página) */
 .paletas[data-escolha="atual"] { --a: #fff; --b: #1c3fa9; }

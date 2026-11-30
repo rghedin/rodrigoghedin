@@ -5,8 +5,8 @@
 //   (_includes/paleta.js) sorteia uma paleta a cada visita. Ao voltar para
 //   ela, a escolha é apagada e uma nova paleta é sorteada na hora.
 // - As demais ficam gravadas em todas as visitas (localStorage "paleta-fixa").
-// - O nome no botão muda a cada clique, e uma região aria-live anuncia a
-//   troca para leitores de tela.
+// - O botão mostra só a bolinha. O nome da escolha fica no texto oculto (lido
+//   como nome do botão) e no title, e uma região aria-live anuncia a troca.
 // Arquivo externo (e não embutido) para não mexer no hash da CSP.
 (function () {
   var botao = document.querySelector(".paletas");
@@ -43,6 +43,7 @@
   function mostrar() {
     botao.setAttribute("data-escolha", escolha);
     nome.textContent = nomes[escolha];
+    botao.title = "Cores do site: " + nomes[escolha] + ". Clique para trocar.";
   }
 
   botao.addEventListener("click", function () {
