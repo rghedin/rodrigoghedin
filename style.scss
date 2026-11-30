@@ -824,9 +824,12 @@ input[type="submit"]:hover {
     padding-inline: 1rem;
   }
 
+  /* Nome e menu um embaixo do outro, sem espaço extra: os links já têm
+     44px de altura, como as linhas dos filtros do blog */
   header {
     flex-direction: column;
     align-items: start;
+    row-gap: 0;
     width: 100%;
   }
 
