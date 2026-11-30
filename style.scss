@@ -371,6 +371,13 @@ footer a {
   min-height: 44px;
   min-width: 44px;
 }
+/* O parágrafo do nome vira flex: sem isso, a linha de texto em volta do
+   link (inline-flex de 44px) fica mais alta que ele, e o nome desce em
+   relação ao menu */
+header .title {
+  display: flex;
+  align-items: center;
+}
 header .title a {
   display: inline-flex;
   align-items: center;
