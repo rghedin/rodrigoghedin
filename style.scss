@@ -378,7 +378,7 @@ header .title {
   display: flex;
   align-items: center;
 }
-header .title a {
+header .title a:not([hidden]) {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -552,12 +552,12 @@ footer ul {
 }
 
 /*
- * Listagem do blog em telas largas: data e tipo saem do fim do post e vão
+ * Listagem do blog em telas largas (72em, com folga para as bordas irregulares): data e tipo saem do fim do post e vão
  * para a margem esquerda, alinhados ao início do post. Um fio vertical, só
- * da altura desses dados, os separa do texto. A coluna ganha --pos-meta à
- * esquerda em todas as páginas, para o cabeçalho não mudar de lugar.
+ * da altura desses dados, os separa do texto. A coluna ganha --pos-meta
+ * à esquerda em todas as páginas, e o conjunto todo fica centralizado.
  */
-@media (min-width: 70em) {
+@media (min-width: 72em) {
   :root {
     --pos-meta: 8.5em;
   }
@@ -565,6 +565,43 @@ footer ul {
     width: min(100%, calc(35.4em + 2 * var(--pos-lateral) + var(--pos-meta)));
     padding-left: calc(var(--pos-lateral) + var(--pos-meta));
   }
+
+  /*
+   * Cabeçalho e filtros iguais em todas as páginas: o primeiro item de cada
+   * um (nome do site, "Blog") ocupa a coluna da margem, alinhado à direita
+   * como os metadados dos posts; os demais começam na coluna do texto. O
+   * rodapé ocupa a largura das duas colunas, com os itens como antes. --pos-meta-vao é a distância entre o texto dos
+   * metadados e a coluna do texto (1.1rem + 1rem de recuo + o fio).
+   */
+  :root {
+    --pos-meta-vao: calc(2.1rem + 1px);
+  }
+  header,
+  .filtros-blog,
+  footer {
+    margin-left: calc(-1 * var(--pos-meta));
+  }
+  header {
+    column-gap: 0;
+  }
+  header .title,
+  .filtros-blog > li:first-child {
+    flex: none;
+    display: flex;
+    justify-content: flex-end;
+    width: var(--pos-meta);
+    padding-right: var(--pos-meta-vao);
+  }
+  /* O nome não quebra: se for mais largo que a coluna, avança para a
+     esquerda, sobre a margem lateral */
+  header .title {
+    white-space: nowrap;
+  }
+  /* Anula o espaço entre itens logo depois do primeiro */
+  .filtros-blog > li:first-child {
+    margin-right: calc(-1 * var(--pos-menu));
+  }
+
   .h-feed .h-entry {
     position: relative;
   }
