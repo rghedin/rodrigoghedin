@@ -606,6 +606,9 @@ footer ul {
     gap: 0.35em;
     padding: 0.1em 1rem 0.1em 0;
     border-right: 1px solid var(--cor-bordas-campo);
+    /* Um pouco menor que as datas no fim do post (--fs-0): na margem,
+       a fonte mono pesa mais ao lado do título */
+    font-size: calc(var(--fs-1) * 0.78);
     text-align: right;
     line-height: 1.25;
     white-space: nowrap;
