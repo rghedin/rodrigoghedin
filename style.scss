@@ -1125,11 +1125,17 @@ header {
     order: 1;
     flex-basis: 100%;
   }
+  /* O menu some sob o painel, mas guarda o lugar, para a página não pular */
   header.busca-aberta nav {
     display: flex;
+    visibility: hidden;
   }
   header.busca-aberta .title {
     display: none;
+  }
+  /* O painel encosta no campo, na primeira linha, e cobre o menu */
+  .busca-painel {
+    top: 44px;
   }
 
   footer {
