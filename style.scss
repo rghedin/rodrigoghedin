@@ -275,7 +275,8 @@ details[open] summary {
 header {
   position: relative;
   display: flex;
-  gap: var(--pos-margem-baixo) clamp(1.5rem, 0.5rem + 2.5vw, 2.5rem);
+  --pos-cabecalho: clamp(1.5rem, 0.5rem + 2.5vw, 2.5rem);
+  gap: var(--pos-margem-baixo) var(--pos-cabecalho);
   justify-content: flex-start;
   align-items: center;
   margin: var(--pos-margem-baixo) 0 var(--pos-grande-salto);
@@ -391,7 +392,8 @@ header .title a:not([hidden]) {
  * Sem JavaScript, fica escondido (atributo hidden).
  */
 .paletas {
-  margin-left: auto;
+  /* Colado à lupa da busca, que vem logo antes */
+  margin-left: calc(0.25rem - var(--pos-cabecalho));
   display: inline-grid;
   place-items: center;
   width: 44px;
@@ -582,7 +584,7 @@ footer ul {
     margin-left: calc(-1 * var(--pos-meta));
   }
   header {
-    column-gap: 0;
+    --pos-cabecalho: 0px;
   }
   header .title,
   .filtros-blog > li:first-child {
@@ -602,10 +604,12 @@ footer ul {
     margin-right: calc(-1 * var(--pos-menu));
   }
 
-  .h-feed .h-entry {
+  .h-feed .h-entry,
+  main .busca-resultados li {
     position: relative;
   }
-  .h-feed .h-entry > .dt-published {
+  .h-feed .h-entry > .dt-published,
+  main .busca-resultados .dt-published {
     position: absolute;
     top: 0.3em;
     right: calc(100% + 1.1rem);
@@ -626,8 +630,18 @@ footer ul {
   .h-feed .h-entry + .h-entry > .dt-published {
     top: calc(0.3em + 2px + var(--pos-salto-medio));
   }
-  .h-feed .rotulo-tipo::before {
+  .h-feed .rotulo-tipo::before,
+  main .busca-resultados .rotulo-tipo::before {
     content: none;
+  }
+  /* Painel da busca do menu: alinhado à coluna do texto */
+  header .busca-painel {
+    left: var(--pos-meta);
+  }
+  /* Resultados da busca (títulos menores que os da listagem) */
+  main .busca-resultados .dt-published {
+    top: 0.2em;
+    margin: 0;
   }
 }
 
@@ -795,7 +809,8 @@ input {
 }
 
 input[type="text"],
-input[type="email"] {
+input[type="email"],
+input[type="search"] {
   width: 100%;
   padding: 0.5rem;
   color: var(--cor-fonte);
@@ -806,11 +821,15 @@ input[type="email"] {
 }
 
 input[type="text"]:focus,
-input[type="email"]:focus {
+input[type="email"]:focus,
+input[type="search"]:focus {
   border-color: var(--cor-link);
 }
 
-input[type="submit"] {
+input[type="submit"],
+button[type="submit"] {
+  font-family: inherit;
+  font-size: var(--fs-1);
   padding: 0.5rem 1rem;
   color: var(--cor-fundo);
   background-color: var(--cor-link);
@@ -820,8 +839,240 @@ input[type="submit"] {
   transition: background-color 0.2s ease;
 }
 
-input[type="submit"]:hover {
+input[type="submit"]:hover,
+button[type="submit"]:hover {
   background-color: var(--cor-link-est);
+}
+
+/*
+ * Busca (/busca e página 404; ver assets/js/busca.js)
+ */
+/* Sem a aparência nativa, o Safari respeita a borda e o raio dos outros campos */
+input[type="search"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.busca-linha {
+  display: flex;
+  gap: 0.5rem;
+}
+.busca-linha input {
+  flex: 1;
+  min-width: 0;
+}
+.busca-linha input,
+.busca-linha button,
+.busca-mais {
+  min-height: 44px;
+}
+
+/* Contagem de resultados, no tom dos metadados */
+.busca-situacao {
+  margin: var(--pos-margem-baixo) 0 0;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-0);
+  color: var(--cor-link-alt);
+}
+.busca-situacao:empty {
+  display: none;
+}
+
+main ol.busca-resultados {
+  list-style: none;
+  padding: 0;
+  margin: calc(2 * var(--pos-margem-baixo)) 0 0;
+}
+.busca-resultados li {
+  margin-bottom: calc(2 * var(--pos-margem-baixo));
+}
+.busca-resultados h2 {
+  font-size: var(--fs-1);
+  line-height: 1.35;
+  margin-bottom: 0.2rem;
+}
+.busca-resultados .dt-published {
+  margin-bottom: 0.2rem;
+  color: var(--cor-link-alt);
+}
+.busca-trecho {
+  margin: 0;
+}
+
+/* Termos encontrados: um realce leve na cor de link da paleta */
+mark {
+  color: inherit;
+  background-color: color-mix(in srgb, var(--cor-link) 16%, var(--cor-fundo));
+  border-radius: 2px;
+  padding: 0 0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Placeholder no tom dos metadados (7:1 em todas as paletas) */
+input::placeholder {
+  color: var(--cor-link-alt);
+  opacity: 1;
+}
+
+/*
+ * Busca no menu: uma lupa que, aberta (clique ou Ctrl/⌘ + K), vira um campo
+ * no lugar dos links. Os resultados aparecem num painel abaixo do cabeçalho.
+ * Sem JavaScript, a lupa é um link para /busca.
+ */
+.busca-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0 0 0 auto;
+}
+.busca-lupa {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font: inherit;
+  color: var(--cor-link);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+header nav a.busca-lupa:visited {
+  color: var(--cor-link);
+}
+.busca-lupa:hover {
+  color: var(--cor-link-est);
+}
+.busca-lupa[hidden],
+.busca-menu input[hidden],
+.busca-painel[hidden] {
+  display: none;
+}
+.busca-lupa svg {
+  width: 1.15em;
+  height: 1.15em;
+  transition: transform 0.2s ease;
+}
+/* A lupa se inclina um pouco ao passar o mouse */
+.busca-lupa:hover .icone-lupa {
+  transform: rotate(-14deg);
+}
+.busca-lupa .icone-fechar,
+.busca-lupa[aria-expanded="true"] .icone-lupa {
+  display: none;
+}
+.busca-lupa[aria-expanded="true"] .icone-fechar {
+  display: block;
+}
+/* Na página /busca, a lupa leva a pílula da seção atual */
+.busca-menu[data-atual] button.busca-lupa {
+  background-color: color-mix(in srgb, var(--cor-link) 13%, var(--cor-fundo));
+}
+
+/* Aberta: o campo ocupa o lugar do menu (no celular, o do nome do site) */
+header.busca-aberta nav {
+  display: none;
+}
+header.busca-aberta .busca-menu {
+  flex: 1;
+}
+
+/* Cortina: escurece a página atrás do painel de resultados. Fica entre o
+   conteúdo e o cabeçalho; um clique nela fecha a busca. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background-color: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+.busca-cortina body::after {
+  opacity: 1;
+  visibility: visible;
+}
+header {
+  z-index: 6;
+}
+/* O botão ao lado já fecha a busca: sem o "x" do navegador para limpar */
+.busca-menu input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  display: none;
+}
+.busca-menu input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+}
+
+.busca-painel {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.5rem;
+  max-height: min(70vh, 40rem);
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  line-height: 1.5;
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-bordas-campo);
+  border-radius: var(--pos-curvada);
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.12);
+}
+.busca-painel .busca-situacao {
+  margin-top: 0;
+}
+.busca-painel .busca-resultados {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+.busca-painel .busca-resultados li {
+  margin-bottom: 1.25rem;
+}
+.busca-painel .busca-resultados li:last-child {
+  margin-bottom: 0;
+}
+.busca-todos {
+  margin: 0.75rem 0 0;
+}
+.busca-todos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  body::after {
+    background-color: rgba(0, 0, 0, 0.55);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .busca-lupa svg,
+  body::after {
+    transition: none;
+  }
+}
+
+.busca-mais {
+  font-family: inherit;
+  font-size: var(--fs-1);
+  padding: 0.5rem 1rem;
+  color: var(--cor-link);
+  background: none;
+  border: 2px solid var(--cor-bordas-campo);
+  border-radius: var(--pos-curvada);
+  cursor: pointer;
+}
+.busca-mais:hover {
+  color: var(--cor-link-est);
+  border-color: var(--cor-link);
 }
 
 /*
@@ -864,18 +1115,27 @@ input[type="submit"]:hover {
   /* Nome e menu um embaixo do outro, sem espaço extra: os links já têm
      44px de altura, como as linhas dos filtros do blog */
   header {
-    flex-direction: column;
-    align-items: start;
+    flex-wrap: wrap;
     row-gap: 0;
     width: 100%;
   }
-
-  /* Seletor de cores na ponta direita, na linha do nome do site */
-  .paletas {
-    position: absolute;
-    top: 0;
-    right: 0;
-    margin: 0;
+  /* Lupa e seletor de cores na ponta direita, na linha do nome do site; o
+     menu desce para a linha de baixo */
+  header nav {
+    order: 1;
+    flex-basis: 100%;
+  }
+  /* O menu some sob o painel, mas guarda o lugar, para a página não pular */
+  header.busca-aberta nav {
+    display: flex;
+    visibility: hidden;
+  }
+  header.busca-aberta .title {
+    display: none;
+  }
+  /* O painel encosta no campo, na primeira linha, e cobre o menu */
+  .busca-painel {
+    top: 44px;
   }
 
   footer {
@@ -1090,6 +1350,8 @@ input[type="submit"]:hover {
   .filtros-blog,
   .nav-blogs,
   .acoes-post,
+  .busca,
+  .busca-mais-linha,
   footer,
   .pular-conteudo {
     display: none;
