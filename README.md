@@ -46,7 +46,10 @@ do npm antes do build.
 
 - Entram no índice o `<article>` dos posts e o `<main>` das páginas com `buscavel: true` (marcados com
   `data-pagefind-body`). Data e tipo do post vão como metadados para a lista de resultados.
-- A interface é própria, em `assets/js/busca.js` e no `style.scss`, e segue as paletas. O endereço
-  `/busca?q=termo` abre já com os resultados, e a página 404 sugere uma busca com as palavras do link quebrado.
+- O campo fica no menu: a lupa (ou Ctrl + K / ⌘ + K) abre o campo no lugar dos links, e os primeiros
+  resultados aparecem num painel abaixo. Enter ou "Ver todos" levam para `/busca?q=termo`, a página completa.
+  Sem JavaScript, a lupa é um link para `/busca`.
+- A interface é própria, em `assets/js/busca.js` e no `style.scss`, e segue as paletas. A página 404 sugere
+  uma busca com as palavras do link quebrado.
 - A CSP tem `'wasm-unsafe-eval'` em `script-src` porque o Pagefind usa WebAssembly.
 - Para rodar localmente: `npm install` (uma vez) e o build do Jekyll de sempre.

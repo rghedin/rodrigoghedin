@@ -603,11 +603,11 @@ footer ul {
   }
 
   .h-feed .h-entry,
-  .busca-resultados li {
+  main .busca-resultados li {
     position: relative;
   }
   .h-feed .h-entry > .dt-published,
-  .busca-resultados .dt-published {
+  main .busca-resultados .dt-published {
     position: absolute;
     top: 0.3em;
     right: calc(100% + 1.1rem);
@@ -629,11 +629,15 @@ footer ul {
     top: calc(0.3em + 2px + var(--pos-salto-medio));
   }
   .h-feed .rotulo-tipo::before,
-  .busca-resultados .rotulo-tipo::before {
+  main .busca-resultados .rotulo-tipo::before {
     content: none;
   }
+  /* Painel da busca do menu: alinhado à coluna do texto */
+  header .busca-painel {
+    left: var(--pos-meta);
+  }
   /* Resultados da busca (títulos menores que os da listagem) */
-  .busca-resultados .dt-published {
+  main .busca-resultados .dt-published {
     top: 0.2em;
     margin: 0;
   }
@@ -900,6 +904,136 @@ mark {
   padding: 0 0.1em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+/* Placeholder no tom dos metadados (7:1 em todas as paletas) */
+input::placeholder {
+  color: var(--cor-link-alt);
+  opacity: 1;
+}
+
+/*
+ * Busca no menu: uma lupa que, aberta (clique ou Ctrl/⌘ + K), vira um campo
+ * no lugar dos links. Os resultados aparecem num painel abaixo do cabeçalho.
+ * Sem JavaScript, a lupa é um link para /busca.
+ */
+.busca-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+}
+.busca-lupa {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font: inherit;
+  color: var(--cor-link);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+header nav a.busca-lupa:visited {
+  color: var(--cor-link);
+}
+.busca-lupa:hover {
+  color: var(--cor-link-est);
+}
+.busca-lupa[hidden],
+.busca-menu input[hidden],
+.busca-painel[hidden] {
+  display: none;
+}
+.busca-lupa svg {
+  width: 1.15em;
+  height: 1.15em;
+  transition: transform 0.2s ease;
+}
+/* A lupa se inclina um pouco ao passar o mouse */
+.busca-lupa:hover .icone-lupa {
+  transform: rotate(-14deg);
+}
+.busca-lupa .icone-fechar,
+.busca-lupa[aria-expanded="true"] .icone-lupa {
+  display: none;
+}
+.busca-lupa[aria-expanded="true"] .icone-fechar {
+  display: block;
+}
+/* Na página /busca, a lupa leva a pílula da seção atual */
+.busca-menu[data-atual] button.busca-lupa {
+  background-color: color-mix(in srgb, var(--cor-link) 13%, var(--cor-fundo));
+}
+
+/* Aberta: o campo ocupa o lugar dos links do menu */
+header.busca-aberta nav {
+  flex: 1;
+  align-self: stretch;
+}
+header.busca-aberta nav > a {
+  display: none;
+}
+header.busca-aberta .busca-menu {
+  flex: 1;
+}
+/* O botão ao lado já fecha a busca: sem o "x" do navegador para limpar */
+.busca-menu input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  display: none;
+}
+.busca-menu input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+}
+
+.busca-painel {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.5rem;
+  max-height: min(70vh, 40rem);
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  line-height: 1.5;
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-bordas-campo);
+  border-radius: var(--pos-curvada);
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.12);
+}
+.busca-painel .busca-situacao {
+  margin-top: 0;
+}
+.busca-painel .busca-resultados {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+.busca-painel .busca-resultados li {
+  margin-bottom: 1.25rem;
+}
+.busca-painel .busca-resultados li:last-child {
+  margin-bottom: 0;
+}
+.busca-todos {
+  margin: 0.75rem 0 0;
+}
+.busca-todos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .busca-lupa svg {
+    transition: none;
+  }
 }
 
 .busca-mais {

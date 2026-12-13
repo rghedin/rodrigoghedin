@@ -3,17 +3,17 @@ layout: default
 title: Busca
 permalink: /busca
 excerpt: Busque nos posts do blog e nas páginas do site.
-busca: true
 ---
 {%- comment -%}
-  Busca interna com o Pagefind. O índice é gerado no build
+  Página completa da busca. O campo principal fica no menu
+  (_includes/header.html); esta página recebe o "Ver todos os resultados"
+  e o Enter do campo do menu (/busca?q=termo), e é o destino da lupa
+  quando o navegador não roda JavaScript. O índice é gerado no build
   (_plugins/pagefind.rb) e a busca roda no navegador (assets/js/busca.js).
-  O formulário também funciona como link: /busca?q=termo já abre com os
-  resultados.
 {%- endcomment -%}
 <h1 class="visualmente-oculto">Busca</h1>
 
-<form class="busca" role="search" action="{{ '/busca' | relative_url }}" method="get" data-pagefind="{{ '/pagefind/pagefind.js' | relative_url }}?v={{ site.time | date: '%s' }}">
+<form class="busca busca-pagina" role="search" action="{{ '/busca' | relative_url }}" method="get">
 	<label for="busca-campo">O que você procura?</label>
 	<div class="busca-linha">
 		<input type="search" name="q" id="busca-campo" autocomplete="off" spellcheck="false" enterkeyhint="search">
