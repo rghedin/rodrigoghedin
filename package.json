@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Ferramentas de build do site (a busca usa o Pagefind; ver _plugins/pagefind.rb).",
+  "devDependencies": {
+    "pagefind": "1.6.0"
+  }
+}

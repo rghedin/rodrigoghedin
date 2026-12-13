@@ -2,7 +2,7 @@
 
 {% include header.html %}
 
-    <main id="conteudo">
+    <main id="conteudo"{% if page.buscavel %} data-pagefind-body{% endif %}>
 
         {{ content }}
 

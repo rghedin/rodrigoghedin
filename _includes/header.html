@@ -25,6 +25,7 @@
     <a href="{{ site.Blog | relative_url }}"{% if url_atual == site.Blog %} aria-current="page"{% elsif url_atual contains site.Blog %} aria-current="true"{% endif %}>Blog</a>
     <a href="{{ '/now' | relative_url }}" title="O que estou fazendo agora"{% if url_atual == '/now' %} aria-current="page"{% endif %}>/now</a>
     <a href="{{ '/newsletter' | relative_url }}"{% if url_atual == '/newsletter' %} aria-current="page"{% endif %}>Newsletter</a>
+    <a href="{{ '/busca' | relative_url }}"{% if url_atual == '/busca' %} aria-current="page"{% endif %}>Busca</a>
 </nav>
 {%- comment -%}
   Seletor de cores: um botão que alterna entre as paletas a cada clique

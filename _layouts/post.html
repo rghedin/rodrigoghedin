@@ -5,7 +5,15 @@
 <main id="conteudo">
   {% capture titulo_post %}{% include titulo-post.html post=page %}{% endcapture %}
   {% assign titulo_post = titulo_post | strip_html | strip %}
-  <article class="h-entry{% include classe-tipo.html tipo=page.type %}">
+  {% capture rotulo_post %}{% include rotulo-tipo.html post=page %}{% endcapture %}
+  {%- comment -%}
+    Busca (Pagefind): o artigo é o que entra no índice. Data e tipo
+    vão como metadados para a lista de resultados (assets/js/busca.js).
+  {%- endcomment %}
+  <article class="h-entry{% include classe-tipo.html tipo=page.type %}" data-pagefind-body>
+    <data data-pagefind-meta="data:{{ page.date | date: '%-d/%-m/%Y' }}" hidden></data>
+    <data data-pagefind-meta="iso:{{ page.date | date_to_xmlschema }}" hidden></data>
+    <data data-pagefind-meta="rotulo:{{ rotulo_post | strip }}" hidden></data>
 
     {% if page.type == nil or page.type == 'lista' or page.type == 'namidia' %}
     <h1 class="p-name">{{ page.title | escape_once }}</h1>
@@ -13,7 +21,11 @@
     {% assign data_no_topo = true %}
     {% else %}
     {%- comment -%} Posts sem título visível: título só para leitores de tela {%- endcomment %}
-    <h1 class="visualmente-oculto">{{ titulo_post | escape_once }}</h1>
+    {%- comment -%}
+      Na busca, vale como título, mas não como texto, porque repete o começo
+      do post. Nas imagens, o título é o único texto, por isso entra.
+    {%- endcomment %}
+    <h1 class="visualmente-oculto"{% unless page.type == 'image' %} data-pagefind-ignore{% endunless %} data-pagefind-meta="title">{{ titulo_post | escape_once }}</h1>
     {% endif %}
 
     <div class="e-content">
@@ -26,7 +38,7 @@
 
     {%- comment -%} Responder por e-mail, com o título do post no assunto {%- endcomment %}
     {% capture assunto %}Re: {{ titulo_post }}{% endcapture %}
-    <p class="acoes-post">
+    <p class="acoes-post" data-pagefind-ignore>
       <a href="mailto:{{ site.email }}?subject={{ assunto | url_encode | replace: '+', '%20' }}">Responder por e-mail</a>
     </p>
   </article>

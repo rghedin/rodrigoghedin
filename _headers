@@ -22,12 +22,15 @@
 # junto, senão o navegador o bloqueia e a página fica com a paleta padrão.
 # Instruções no topo de _includes/paleta.js.
 #
+# 'wasm-unsafe-eval' deixa a busca (Pagefind) rodar o WebAssembly que vem
+# do próprio site. Não libera eval() de JavaScript.
+#
 # O site pode ser embutido em iframes por qualquer origem: não há
 # X-Frame-Options nem frame-ancestors de propósito.
 /*
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: accelerometer=(), browsing-topics=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-zvNVbgvDrEI0mmq0hMGiTNMVlakpFjUL1iYE8R5Qtmc=' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://buttondown.com; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-zvNVbgvDrEI0mmq0hMGiTNMVlakpFjUL1iYE8R5Qtmc=' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://buttondown.com; upgrade-insecure-requests
 
 # --- CSS / JS: 1 ano, imutável -----------------------------------------
 # Exige cache-busting nos links (ver layout): ?v={{ site.time | date: '%s' }}
@@ -38,6 +41,21 @@
 /*.mjs
   Cache-Control: public, max-age=31536000, immutable
 /*.map
+  Cache-Control: public, max-age=31536000, immutable
+
+# --- Índice da busca (Pagefind, em /pagefind/): 1 ano, imutável ---------
+# Os pedaços do índice têm hash no nome e mudam de nome quando o conteúdo
+# muda. O pagefind-entry.json (que aponta para eles) cai na regra de .json
+# e o Pagefind ainda o pede com ?ts=…, por isso vem sempre atualizado. O
+# pagefind.js é carregado com ?v= (ver busca.md); o .pagefind (WebAssembly)
+# fica com o padrão do Pages, revalidado a cada visita.
+/*.pf_meta
+  Cache-Control: public, max-age=31536000, immutable
+/*.pf_index
+  Cache-Control: public, max-age=31536000, immutable
+/*.pf_fragment
+  Cache-Control: public, max-age=31536000, immutable
+/*.pf_filter
   Cache-Control: public, max-age=31536000, immutable
 
 # --- Fontes: 1 ano, imutável -------------------------------------------

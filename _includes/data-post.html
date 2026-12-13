@@ -3,11 +3,11 @@
   Uso: {% include data-post.html data=post.date url=post.url rotulo="Link" classe="data-topo" %}
   url, rotulo e classe são opcionais (url vira link; rotulo aparece após a data).
 {%- endcomment -%}
-<p class="dt-published{% if include.classe %} {{ include.classe }}{% endif %}"><time class="value" datetime="{{ include.data | date_to_xmlschema }}">
+<p class="dt-published{% if include.classe %} {{ include.classe }}{% endif %}" data-pagefind-ignore><time class="value" datetime="{{ include.data | date_to_xmlschema }}">
   {%- if include.url -%}
   <a class="u-url" href="{{ include.url | relative_url }}">{{ include.data | date: "%-d/%-m/%Y" }}</a>
   {%- else -%}
   {{ include.data | date: "%-d/%-m/%Y" }}
   {%- endif -%}
 </time>{% if include.rotulo and include.rotulo != "" %} <span class="rotulo-tipo">{{ include.rotulo }}</span>{% endif %}</p>
-<a class="p-author h-card" href="{{ '/' | absolute_url }}" hidden>{{ site.author }}</a>
+<a class="p-author h-card" href="{{ '/' | absolute_url }}" hidden data-pagefind-ignore>{{ site.author }}</a>
