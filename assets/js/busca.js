@@ -3,8 +3,8 @@
 //
 // O índice é gerado no build pelo Pagefind (_plugins/pagefind.rb) e fica em
 // /pagefind/. A biblioteca só é baixada quando a busca é usada.
-// - Menu: a lupa abre o campo no lugar dos links (também com Ctrl + K ou
-//   ⌘ + K). Os primeiros resultados aparecem num painel logo abaixo; Enter
+// - Menu: a lupa, ao lado do seletor de cores, abre o campo no lugar do
+//   menu (também com Ctrl + K ou ⌘ + K). Os primeiros resultados aparecem num painel logo abaixo; Enter
 //   ou "Ver todos" levam para /busca?q=termo. Esc fecha.
 // - /busca: resultados de 10 em 10, com o termo no endereço, para dar para
 //   compartilhar e para o botão Voltar levar de volta aos resultados.
@@ -250,6 +250,11 @@
     }
   });
 
+  // A cortina escurece a página enquanto o painel de resultados aparece
+  function mostrarPainel(sim) {
+    painel.hidden = !sim;
+    document.documentElement.classList.toggle("busca-cortina", sim);
+  }
   function aberto() {
     return cabecalho.classList.contains("busca-aberta");
   }
@@ -262,7 +267,7 @@
     }
     cabecalho.classList.add("busca-aberta");
     campo.hidden = false;
-    painel.hidden = !campo.value.trim();
+    mostrarPainel(!!campo.value.trim());
     lupa.setAttribute("aria-expanded", "true");
     lupaNome.textContent = "Fechar a busca";
     lupa.title = "Fechar a busca (Esc)";
@@ -273,7 +278,7 @@
   function fechar(devolverFoco) {
     cabecalho.classList.remove("busca-aberta");
     campo.hidden = true;
-    painel.hidden = true;
+    mostrarPainel(false);
     lupa.setAttribute("aria-expanded", "false");
     lupaNome.textContent = "Buscar no site";
     lupa.title = dica;
@@ -285,7 +290,7 @@
     else abrir();
   });
   campo.addEventListener("input", function () {
-    painel.hidden = !campo.value.trim();
+    mostrarPainel(!!campo.value.trim());
   });
   // Enter vai para a página completa; com o campo vazio, não faz nada
   menu.addEventListener("submit", function (e) {

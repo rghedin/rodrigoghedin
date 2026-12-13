@@ -25,29 +25,29 @@
     <a href="{{ site.Blog | relative_url }}"{% if url_atual == site.Blog %} aria-current="page"{% elsif url_atual contains site.Blog %} aria-current="true"{% endif %}>Blog</a>
     <a href="{{ '/now' | relative_url }}" title="O que estou fazendo agora"{% if url_atual == '/now' %} aria-current="page"{% endif %}>/now</a>
     <a href="{{ '/newsletter' | relative_url }}"{% if url_atual == '/newsletter' %} aria-current="page"{% endif %}>Newsletter</a>
-    {%- comment -%}
-      Busca no menu (assets/js/busca.js). Sem JavaScript, a lupa é um link
-      para /busca. Com JavaScript, vira um botão que abre o campo no lugar
-      dos links do menu (também com Ctrl + K ou ⌘ + K), e os resultados
-      aparecem num painel logo abaixo, com um link para a página completa.
-    {%- endcomment %}
-    <form class="busca-menu" role="search" action="{{ '/busca' | relative_url }}" method="get" data-pagefind="{{ '/pagefind/pagefind.js' | relative_url }}?v={{ site.time | date: '%s' }}"{% if url_atual == '/busca' %} data-atual{% endif %}>
-        <input type="search" name="q" id="menu-busca-campo" aria-label="Buscar no site" placeholder="Buscar no site" autocomplete="off" spellcheck="false" enterkeyhint="search" hidden>
-        <a class="busca-lupa" href="{{ '/busca' | relative_url }}"{% if url_atual == '/busca' %} aria-current="page"{% endif %}>
-            {%- include icones-busca.html -%}
-            <span class="visualmente-oculto">Busca</span>
-        </a>
-        <button type="button" class="busca-lupa" aria-expanded="false" aria-controls="menu-busca-campo" aria-keyshortcuts="Control+K Meta+K" hidden>
-            {%- include icones-busca.html -%}
-            <span class="visualmente-oculto busca-lupa-nome">Buscar no site</span>
-        </button>
-        <div class="busca-painel" hidden>
-            <p class="busca-situacao" role="status"></p>
-            <ol class="busca-resultados"></ol>
-            <p class="busca-todos" hidden><a href="{{ '/busca' | relative_url }}">Ver todos os resultados</a></p>
-        </div>
-    </form>
 </nav>
+{%- comment -%}
+  Busca no menu (assets/js/busca.js). Sem JavaScript, a lupa é um link
+  para /busca. Com JavaScript, vira um botão que abre o campo no lugar
+  do menu (no celular, no lugar do nome) (também com Ctrl + K ou ⌘ + K), e os resultados
+  aparecem num painel logo abaixo, com um link para a página completa.
+{%- endcomment %}
+<form class="busca-menu" role="search" action="{{ '/busca' | relative_url }}" method="get" data-pagefind="{{ '/pagefind/pagefind.js' | relative_url }}?v={{ site.time | date: '%s' }}"{% if url_atual == '/busca' %} data-atual{% endif %}>
+    <input type="search" name="q" id="menu-busca-campo" aria-label="Buscar no site" placeholder="Buscar no site" autocomplete="off" spellcheck="false" enterkeyhint="search" hidden>
+    <a class="busca-lupa" href="{{ '/busca' | relative_url }}"{% if url_atual == '/busca' %} aria-current="page"{% endif %}>
+        {%- include icones-busca.html -%}
+        <span class="visualmente-oculto">Busca</span>
+    </a>
+    <button type="button" class="busca-lupa" aria-expanded="false" aria-controls="menu-busca-campo" aria-keyshortcuts="Control+K Meta+K" hidden>
+        {%- include icones-busca.html -%}
+        <span class="visualmente-oculto busca-lupa-nome">Buscar no site</span>
+    </button>
+    <div class="busca-painel" hidden>
+        <p class="busca-situacao" role="status"></p>
+        <ol class="busca-resultados"></ol>
+        <p class="busca-todos" hidden><a href="{{ '/busca' | relative_url }}">Ver todos os resultados</a></p>
+    </div>
+</form>
 {%- comment -%}
   Seletor de cores: um botão que alterna entre as paletas a cada clique
   (Aleatória → Branco → Lavanda → Sálvia → Pêssego → Céu → Aleatória).

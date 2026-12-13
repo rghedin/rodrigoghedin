@@ -275,7 +275,8 @@ details[open] summary {
 header {
   position: relative;
   display: flex;
-  gap: var(--pos-margem-baixo) clamp(1.5rem, 0.5rem + 2.5vw, 2.5rem);
+  --pos-cabecalho: clamp(1.5rem, 0.5rem + 2.5vw, 2.5rem);
+  gap: var(--pos-margem-baixo) var(--pos-cabecalho);
   justify-content: flex-start;
   align-items: center;
   margin: var(--pos-margem-baixo) 0 var(--pos-grande-salto);
@@ -391,7 +392,8 @@ header .title a:not([hidden]) {
  * Sem JavaScript, fica escondido (atributo hidden).
  */
 .paletas {
-  margin-left: auto;
+  /* Colado à lupa da busca, que vem logo antes */
+  margin-left: calc(0.25rem - var(--pos-cabecalho));
   display: inline-grid;
   place-items: center;
   width: 44px;
@@ -582,7 +584,7 @@ footer ul {
     margin-left: calc(-1 * var(--pos-meta));
   }
   header {
-    column-gap: 0;
+    --pos-cabecalho: 0px;
   }
   header .title,
   .filtros-blog > li:first-child {
@@ -921,7 +923,7 @@ input::placeholder {
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  margin: 0;
+  margin: 0 0 0 auto;
 }
 .busca-lupa {
   display: inline-grid;
@@ -968,16 +970,32 @@ header nav a.busca-lupa:visited {
   background-color: color-mix(in srgb, var(--cor-link) 13%, var(--cor-fundo));
 }
 
-/* Aberta: o campo ocupa o lugar dos links do menu */
+/* Aberta: o campo ocupa o lugar do menu (no celular, o do nome do site) */
 header.busca-aberta nav {
-  flex: 1;
-  align-self: stretch;
-}
-header.busca-aberta nav > a {
   display: none;
 }
 header.busca-aberta .busca-menu {
   flex: 1;
+}
+
+/* Cortina: escurece a página atrás do painel de resultados. Fica entre o
+   conteúdo e o cabeçalho; um clique nela fecha a busca. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background-color: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+.busca-cortina body::after {
+  opacity: 1;
+  visibility: visible;
+}
+header {
+  z-index: 6;
 }
 /* O botão ao lado já fecha a busca: sem o "x" do navegador para limpar */
 .busca-menu input::-webkit-search-cancel-button {
@@ -1030,8 +1048,14 @@ header.busca-aberta .busca-menu {
   min-height: 44px;
 }
 
+@media (prefers-color-scheme: dark) {
+  body::after {
+    background-color: rgba(0, 0, 0, 0.55);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .busca-lupa svg {
+  .busca-lupa svg,
+  body::after {
     transition: none;
   }
 }
@@ -1091,18 +1115,21 @@ header.busca-aberta .busca-menu {
   /* Nome e menu um embaixo do outro, sem espaço extra: os links já têm
      44px de altura, como as linhas dos filtros do blog */
   header {
-    flex-direction: column;
-    align-items: start;
+    flex-wrap: wrap;
     row-gap: 0;
     width: 100%;
   }
-
-  /* Seletor de cores na ponta direita, na linha do nome do site */
-  .paletas {
-    position: absolute;
-    top: 0;
-    right: 0;
-    margin: 0;
+  /* Lupa e seletor de cores na ponta direita, na linha do nome do site; o
+     menu desce para a linha de baixo */
+  header nav {
+    order: 1;
+    flex-basis: 100%;
+  }
+  header.busca-aberta nav {
+    display: flex;
+  }
+  header.busca-aberta .title {
+    display: none;
   }
 
   footer {

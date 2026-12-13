@@ -46,8 +46,8 @@ do npm antes do build.
 
 - Entram no índice o `<article>` dos posts e o `<main>` das páginas com `buscavel: true` (marcados com
   `data-pagefind-body`). Data e tipo do post vão como metadados para a lista de resultados.
-- O campo fica no menu: a lupa (ou Ctrl + K / ⌘ + K) abre o campo no lugar dos links, e os primeiros
-  resultados aparecem num painel abaixo. Enter ou "Ver todos" levam para `/busca?q=termo`, a página completa.
+- A lupa fica ao lado do seletor de cores: clicada (ou com Ctrl + K / ⌘ + K), abre o campo no lugar do menu, e os primeiros
+  resultados aparecem num painel abaixo, com a página escurecida atrás. Enter ou "Ver todos" levam para `/busca?q=termo`, a página completa.
   Sem JavaScript, a lupa é um link para `/busca`.
 - A interface é própria, em `assets/js/busca.js` e no `style.scss`, e segue as paletas. A página 404 sugere
   uma busca com as palavras do link quebrado.
