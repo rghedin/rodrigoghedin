@@ -14,6 +14,7 @@ require "json"
 require "open3"
 
 Jekyll::Hooks.register :site, :post_write do |site|
+  next if site.config["serving"]
   raiz = site.source
   local = File.join(raiz, "node_modules", ".bin", "pagefind")
   comando =
