@@ -17,6 +17,9 @@
 # outro serviço externo (fontes, embeds). O formulário da newsletter envia
 # para o Buttondown, por isso ele está em form-action.
 #
+# O Rybbit (_includes/footer.html) precisa do domínio em dois lugares:
+# script-src, para carregar o script, e connect-src, para enviar as visitas.
+#
 # O hash 'sha256-…' em script-src libera só o script de paleta embutido no
 # <head> (_includes/paleta.min.js). Se o script mudar, o hash tem de mudar
 # junto, senão o navegador o bloqueia e a página fica com a paleta padrão.
@@ -30,7 +33,7 @@
 /*
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: accelerometer=(), browsing-topics=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-zvNVbgvDrEI0mmq0hMGiTNMVlakpFjUL1iYE8R5Qtmc=' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://buttondown.com; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-zvNVbgvDrEI0mmq0hMGiTNMVlakpFjUL1iYE8R5Qtmc=' https://static.cloudflareinsights.com https://rybbit.butialabs.com; connect-src 'self' https://cloudflareinsights.com https://rybbit.butialabs.com; style-src 'self'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://buttondown.com; upgrade-insecure-requests
 
 # --- CSS / JS: 1 ano, imutável -----------------------------------------
 # Exige cache-busting nos links (ver layout): ?v={{ site.time | date: '%s' }}
