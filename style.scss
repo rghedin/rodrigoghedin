@@ -1005,8 +1005,10 @@ header {
 .busca-menu input {
   flex: 1;
   min-width: 0;
+  /* Sem padding vertical: com ele, o campo passa dos 44px do resto do
+     cabeçalho e a página desce alguns pixels ao abrir a busca */
   min-height: 44px;
-  padding: 0.4rem 0.6rem;
+  padding: 0 0.6rem;
 }
 
 .busca-painel {
